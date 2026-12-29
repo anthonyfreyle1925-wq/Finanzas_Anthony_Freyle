@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Manta 21K" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a3e635'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%2307090e'/%3E%3Crect x='14' y='14' width='152' height='152' rx='32' fill='url(%23g)'/%3E%3Ctext x='90' y='108' font-family='Arial,sans-serif' font-size='56' font-weight='900' text-anchor='middle' fill='%2307090e'%3E21K%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%2307090e'/%3E%3C/linearGradient%3E%3ClinearGradient id='neon' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a3e635'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23bg)'/%3E%3Crect x='6' y='6' width='168' height='168' rx='36' fill='none' stroke='url(%23neon)' stroke-width='4' stroke-opacity='0.6'/%3E%3Cg transform='translate(22, 42)'%3E%3Cpath d='M8 58 H32' stroke='%2322d3ee' stroke-width='6' stroke-linecap='round' opacity='0.8'/%3E%3Cpath d='M2 74 H26' stroke='%23a3e635' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M16 42 H36' stroke='%2322d3ee' stroke-width='5' stroke-linecap='round' opacity='0.5'/%3E%3Cpath d='M36 74 C36 60 40 44 48 34 L56 20 C60 28 70 36 82 38 C96 40 112 48 128 54 C138 58 142 66 138 74 C135 80 124 82 110 82 H44 C38 82 36 79 36 74 Z' fill='url(%23neon)'/%3E%3Cpath d='M38 72 H136' stroke='%2307090e' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M78 39 L86 52 M92 42 L99 54' stroke='%2307090e' stroke-width='4' stroke-linecap='round'/%3E%3C/g%3E%3Ctext x='90' y='152' font-family='Arial,sans-serif' font-size='22' font-weight='900' letter-spacing='3' text-anchor='middle' fill='%23f1f5f9'%3E21K%3C/text%3E%3C/svg%3E" />
   <title>Manta 21K Tracker — Plan de 21 Semanas</title>
 
   <!-- Tailwind CSS CDN -->
@@ -539,9 +539,9 @@ function doGet() {
 
   <script>
     // =========================================================================
-    // 1. DATOS DEL PLAN: 21 SEMANAS (4 ENE -> 30 MAY 2027)
+    // 1. DATOS DEL PLAN: SEMANA 0 + 21 SEMANAS (28 DIC 2026 -> 30 MAY 2027)
     // =========================================================================
-    const PLAN_START = new Date(2027, 0, 4); // Lunes 4 de enero de 2027
+    const PLAN_START = new Date(2026, 11, 28); // Lunes 28 de diciembre de 2026 (Semana 0)
     const DAY_NAMES = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
     const FULL_DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
 
@@ -575,6 +575,11 @@ function doGet() {
     }
 
     const WEEKS_DATA = [
+      { week: 0, dates: "28 Dic – 3 Ene", phase: "Semana 0: Calentamiento", tag: "Pre-Plan",
+        mar: { km: 4, title: "Trote de prueba (Pre-Plan)", pace: "6:50 – 7:20", desc: "Trote suave para soltar piernas, probar tus zapatillas y validar la app y Google Sheets." },
+        jue: { km: 3, title: "Rodaje ligero Fin de Año", pace: "7:00 – 7:30", desc: "Muy suave para cerrar el año con movimiento y sin fatiga." },
+        sab: { km: 5, title: "Activación Año Nuevo", pace: "6:50 – 7:15", desc: "5 km cómodos en Zona 2 para dejar todo listo antes del arranque oficial el 4 de enero." }
+      },
       { week: 1, dates: "4 – 10 Ene", phase: "Fase 1: Base Aeróbica",
         mar: { km: 4, title: "Fartlek suave", pace: "5:20 / 7:15", desc: "1 km calentar + 6x (1 min a 5:20 / 2 min trote suave) + 1 km enfriar.", watch: { warm: "1 km suave", work: "1 min @ 5:20", rec: "2 min trote", reps: 6, cool: "1 km suave" } },
         jue: { km: 5, title: "Rodaje suave Zona 2", pace: "6:45 – 7:15", desc: "Trote cómodo y conversacional para sumar base sin fatiga." },
@@ -699,7 +704,7 @@ function doGet() {
 
     // Manifest PWA dinámico para iOS/Android
     (function registerDynamicManifest() {
-      const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%2307090e'/%3E%3Ctext x='90' y='110' font-family='Arial' font-size='56' font-weight='900' text-anchor='middle' fill='%23a3e635'%3E21K%3C/text%3E%3C/svg%3E";
+      const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%2307090e'/%3E%3C/linearGradient%3E%3ClinearGradient id='neon' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a3e635'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23bg)'/%3E%3Crect x='6' y='6' width='168' height='168' rx='36' fill='none' stroke='url(%23neon)' stroke-width='4' stroke-opacity='0.6'/%3E%3Cg transform='translate(22, 42)'%3E%3Cpath d='M8 58 H32' stroke='%2322d3ee' stroke-width='6' stroke-linecap='round' opacity='0.8'/%3E%3Cpath d='M2 74 H26' stroke='%23a3e635' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M16 42 H36' stroke='%2322d3ee' stroke-width='5' stroke-linecap='round' opacity='0.5'/%3E%3Cpath d='M36 74 C36 60 40 44 48 34 L56 20 C60 28 70 36 82 38 C96 40 112 48 128 54 C138 58 142 66 138 74 C135 80 124 82 110 82 H44 C38 82 36 79 36 74 Z' fill='url(%23neon)'/%3E%3Cpath d='M38 72 H136' stroke='%2307090e' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M78 39 L86 52 M92 42 L99 54' stroke='%2307090e' stroke-width='4' stroke-linecap='round'/%3E%3C/g%3E%3Ctext x='90' y='152' font-family='Arial,sans-serif' font-size='22' font-weight='900' letter-spacing='3' text-anchor='middle' fill='%23f1f5f9'%3E21K%3C/text%3E%3C/svg%3E";
       const manifest = {
         name: "Manta 21K Tracker",
         short_name: "Manta 21K",
@@ -864,7 +869,7 @@ function doGet() {
     // =========================================================================
     function renderDayPills() {
       const w = WEEKS_DATA[currentWeekIdx];
-      document.getElementById("selectedWeekLabel").textContent = `Semana ${w.week}${w.tag ? ' • ' + w.tag : ''}`;
+      document.getElementById("selectedWeekLabel").textContent = `${w.week === 0 ? 'Semana 0' : 'Semana ' + w.week}${w.tag ? ' • ' + w.tag : ''}`;
       document.getElementById("selectedWeekMeta").textContent = `${w.dates} • ${w.phase}`;
 
       const container = document.getElementById("dayPills");
@@ -1447,7 +1452,7 @@ function doGet() {
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-cyan-400 px-1.5 pt-1">${phase}</h3>
             <div class="space-y-2">
               ${weeksInPhase.map(w => {
-                const wi = w.week - 1;
+                const wi = w.week;
                 const totalKm = [w.mar, w.jue, w.sab, w.dom].reduce((acc, s) => acc + (s ? s.km : 0), 0);
                 let doneCount = 0;
                 [1,3,5,6].forEach(di => {
@@ -1469,8 +1474,11 @@ function doGet() {
                       </div>
                       <span class="text-xs font-bold ${doneCount === 3 ? 'text-lime-400' : 'text-slate-300'}">${totalKm.toFixed(1).replace(/\.0$/,'')} km</span>
                     </div>
-                    <div class="text-[11px] text-slate-300 truncate">
-                      Mar: ${w.mar.km}k • Jue: ${w.jue.km}k • ${w.dom ? `Dom: ${w.dom.km}k 🏁` : `Sáb: ${w.sab.km}k${w.sab.isRaceDay ? ' 🏁' : ''}`}
+                    <div class="text-[11px] text-slate-300 flex flex-wrap gap-x-3 gap-y-0.5">
+                      ${w.mar ? `<span>Mar: <strong class="text-white">${w.mar.km}K</strong> ${w.mar.title}</span>` : ''}
+                      ${w.jue ? `<span>Jue: <strong class="text-white">${w.jue.km}K</strong></span>` : ''}
+                      ${w.sab ? `<span>Sáb: <strong class="text-lime-400">${w.sab.km}K</strong></span>` : ''}
+                      ${w.dom ? `<span>Dom: <strong class="text-amber-400">${w.dom.km}K</strong></span>` : ''}
                     </div>
                   </button>
                 `;
@@ -1481,10 +1489,10 @@ function doGet() {
         container.insertAdjacentHTML("beforeend", phaseHtml);
       });
 
-      document.querySelectorAll("[data-goto-week]").forEach(btn => {
+      container.querySelectorAll("[data-goto-week]").forEach(btn => {
         btn.onclick = () => {
           currentWeekIdx = Number(btn.dataset.gotoWeek);
-          currentDayIdx = 1; // Ir directo al martes de esa semana
+          currentDayIdx = 0;
           switchTab("today");
           renderToday();
         };
